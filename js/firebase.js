@@ -24,6 +24,7 @@ export const DEFAULT_EVENT = {
   heading: "Let's eat at",
   name: "Restaurant to be announced",
   location: "",
+  mapUrl: "",
   date: "",
   from: "19:00",
   to: "22:00",
@@ -57,4 +58,11 @@ export function duration(a, b) {
   const m = Math.round((toDate(b) - toDate(a)) / 60000);
   return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
 }
+/** The map link guests open: the admin's link if it's a real http(s) URL, else a Google Maps search for the label. */
+export function mapLink(e) {
+  const url = (e.mapUrl || "").trim();
+  if (/^https?:\/\//i.test(url)) return url;
+  return e.location ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.location) : "";
+}
+
 export const ms = (t) => (t ? toDate(t).getTime() : 0);

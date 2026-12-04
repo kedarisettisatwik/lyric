@@ -26,7 +26,9 @@
         <div><label>Badge text</label><input class="in-f" id="a-tag"></div>
         <div><label>Heading</label><input class="in-f" id="a-heading"></div>
         <div class="full"><label>Restaurant name</label><input class="in-f" id="a-name"></div>
-        <div class="full"><label>Location / address</label><input class="in-f" id="a-loc"></div>
+        <div class="full"><label>Location label (what guests see)</label><input class="in-f" id="a-loc" placeholder="e.g. Toit, Indiranagar"></div>
+        <div class="full"><label>Map link</label><input class="in-f" id="a-map" type="url" placeholder="Paste a Google Maps link (optional)">
+          <small class="field-hint">Leave empty to search the label on Google Maps. <a id="a-map-test" target="_blank" rel="noopener">Test link ↗</a></small></div>
         <div class="full"><label>Date</label><input class="in-f" type="date" id="a-date"></div>
         <div><label>From</label><input class="in-f" type="time" id="a-from"></div>
         <div><label>To</label><input class="in-f" type="time" id="a-to"></div>
@@ -42,8 +44,8 @@
       <div class="qrbox">
         <div id="qr"></div>
         <div style="flex:1;min-width:160px">
-          <p>Print this or show it on a screen at the entrance. Scanning opens the guest page.</p>
-          <button class="gbtn" id="a-print">Print QR</button>
+          <p>Download it to print or share. Scanning opens the guest page.</p>
+          <button class="gbtn" id="a-print">Download QR (PNG)</button>
           <p style="margin-top:10px;word-break:break-all"><a id="guest-link" target="_blank"></a></p>
         </div>
       </div>

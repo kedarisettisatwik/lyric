@@ -3,7 +3,7 @@ import {
   doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {
-  db, EVENT_PATH, ATTENDEES, DEFAULT_EVENT, pad, nameKey,
+  db, EVENT_PATH, ATTENDEES, DEFAULT_EVENT, pad, nameKey, mapLink,
   eventStart, eventEnd, fmtTime, fmtDay,
 } from "./firebase.js";
 
@@ -26,7 +26,9 @@ onSnapshot(doc(db, ...EVENT_PATH), (snap) => {
   $("u-tag").textContent = ev.tag || DEFAULT_EVENT.tag;
   $("u-heading").textContent = ev.heading || DEFAULT_EVENT.heading;
   $("u-name").textContent = ev.name;
-  $("u-loc").textContent = ev.location || "Location coming soon";
+  const loc = $("u-loc"), href = mapLink(ev);
+  loc.textContent = ev.location || "Location coming soon";
+  if (href) { loc.href = href; loc.classList.remove("off"); } else { loc.removeAttribute("href"); loc.classList.add("off"); }
   const s = eventStart(ev), e = eventEnd(ev);
   $("u-time").textContent = s ? `${fmtDay(s)} · ${fmtTime(s)} – ${fmtTime(e)}` : "Time coming soon";
   tick();

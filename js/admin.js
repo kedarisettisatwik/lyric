@@ -3,7 +3,7 @@ import {
   doc, setDoc, updateDoc, deleteDoc, getDoc, onSnapshot, collection, query, orderBy, getDocs, writeBatch, Timestamp,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {
-  db, EVENT_PATH, ATTENDEES, DEFAULT_EVENT, pad, nameKey, eventStart, eventEnd, fmtTime, duration, ms,
+  db, EVENT_PATH, ATTENDEES, DEFAULT_EVENT, pad, nameKey, mapLink, eventStart, eventEnd, fmtTime, duration, ms,
 } from "./firebase.js";
 
 const $ = (id) => document.getElementById(id);
@@ -22,14 +22,21 @@ const hm = (t) => { const d = toDate(t); return d ? `${pad(d.getHours())}:${pad(
 const cleanName = (s) => s.trim().replace(/\s+/g, " ");
 
 // ---------- event form ----------
-const FIELDS = { tag: "a-tag", heading: "a-heading", name: "a-name", location: "a-loc", date: "a-date", from: "a-from", to: "a-to" };
-Object.values(FIELDS).forEach((id) => $(id).addEventListener("input", () => (formDirty = true)));
+const FIELDS = { tag: "a-tag", heading: "a-heading", name: "a-name", location: "a-loc", mapUrl: "a-map", date: "a-date", from: "a-from", to: "a-to" };
+Object.values(FIELDS).forEach((id) => $(id).addEventListener("input", () => { formDirty = true; updateMapTest(); }));
+function updateMapTest() {
+  const href = mapLink({ location: $("a-loc").value.trim(), mapUrl: $("a-map").value.trim() });
+  const t = $("a-map-test");
+  t.style.display = href ? "" : "none";
+  if (href) t.href = href;
+}
 
 onSnapshot(doc(db, ...EVENT_PATH), (snap) => {
   if (formDirty) return; // don't overwrite what the admin is typing
   const e = { ...DEFAULT_EVENT, ...(snap.exists() ? snap.data() : {}) };
   if (!e.date) { const d = new Date(); e.date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
   for (const [k, id] of Object.entries(FIELDS)) $(id).value = e[k] ?? "";
+  updateMapTest();
 }, (err) => toast("Couldn't load event: " + err.code));
 
 $("a-save").onclick = async () => {
@@ -39,6 +46,7 @@ $("a-save").onclick = async () => {
   e.heading ||= DEFAULT_EVENT.heading;
   e.name ||= DEFAULT_EVENT.name;
   if (!e.date || !e.from || !e.to) return toast("Please fill in date, from and to.");
+  if (e.mapUrl && !/^https?:\/\//i.test(e.mapUrl)) return toast("Map link must start with https://");
   // Exact start/end instants, used by the security rules to time-box guest check-ins.
   e.startAt = Timestamp.fromDate(eventStart(e));
   e.endAt = Timestamp.fromDate(eventEnd(e));
@@ -58,9 +66,30 @@ $("guest-link").href = guestUrl;
 $("guest-link").textContent = guestUrl;
 if (window.QRCode) new QRCode($("qr"), { text: guestUrl, width: 130, height: 130, colorDark: "#1F1B2D", colorLight: "#ffffff" });
 $("a-print").onclick = () => {
-  const w = window.open("", "_blank"); if (!w) return;
-  w.document.write(`<body style="font-family:sans-serif;text-align:center;padding:40px"><h1>${esc($("a-name").value)}</h1><p>Scan to check in / check out</p>${$("qr").innerHTML}<p style="font-size:12px;color:#777">${esc(guestUrl)}</p></body>`);
-  w.document.close(); setTimeout(() => w.print(), 300);
+  if (!window.QRCode) return toast("QR library didn't load. Refresh and try again.");
+  // Render a large, sharp QR off-screen, then lay it out on a white card with the restaurant name.
+  const tmp = document.createElement("div");
+  new QRCode(tmp, { text: guestUrl, width: 900, height: 900, colorDark: "#1F1B2D", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+  const qr = tmp.querySelector("canvas");
+  const W = 1100, H = 1400, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#1F1B2D"; g.textAlign = "center";
+  g.font = "600 64px Fredoka, Inter, sans-serif";
+  g.fillText(($("a-name").value.trim() || "Team Outing").slice(0, 28), W / 2, 130);
+  g.fillStyle = "#77727F"; g.font = "400 38px Inter, sans-serif";
+  g.fillText("Scan to check in / check out", W / 2, 195);
+  g.drawImage(qr, 100, 260, 900, 900);
+  g.fillStyle = "#77727F"; g.font = "400 28px Inter, sans-serif";
+  g.fillText(guestUrl, W / 2, 1260);
+  c.toBlob((blob) => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "lyric-checkin-qr.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  }, "image/png");
 };
 
 // ---------- attendees (live) ----------

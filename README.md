@@ -22,6 +22,8 @@ Guests scan a QR code, type their name, and check in / check out once. The admin
   - one check-in per name, only between the event's start and end time
   - one check-out, and it can never be changed afterwards
 - Each phone remembers who checked in on it, so it shows that person's status when the page is reopened.
+- **Location:** guests see the label; tapping it opens the map link (or a Google Maps search for the label if no link is set).
+- **Download QR (PNG)** on the admin page saves a print-ready QR card for the guest page.
 - The admin can **edit** a person's name and check-in/check-out times, or **delete** a person (they can then check in again).
 - **Clear list** on the admin page deletes all check-ins for the next outing. Export the CSV first if you need it.
 

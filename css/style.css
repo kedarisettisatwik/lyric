@@ -162,6 +162,11 @@
   .empty{text-align:center;color:var(--muted);padding:30px 10px}
 
   /* live-site extras */
+  .maplink{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+  .maplink:hover{color:var(--tomato)}
+  .maplink.off{text-decoration:none;pointer-events:none;color:var(--muted)}
+  .field-hint{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+  .field-hint a{color:var(--berry)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:100;display:none;max-width:90vw}
   .toast.on{display:block}
   .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px;animation:led 1.2s steps(2) infinite}
