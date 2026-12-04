@@ -1,13 +1,18 @@
 rules_version = '2';
 
 // Paste this into Firebase console → Firestore Database → Rules → Publish.
-// There is no admin login (by choice), so the event doc and "Clear list" are open to anyone
-// who knows the admin URL. Guest check-in/check-out limits are enforced here on the server.
+//
+// There is no admin login (by choice). Guest check-in / check-out is limited by these rules,
+// but the admin actions (edit event, edit or delete a person, clear list) are open to anyone
+// who knows how to call Firebase directly. Fine for a trusted office group.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function event() {
       return get(/databases/$(database)/documents/events/current).data;
+    }
+    function validName(d) {
+      return d.name is string && d.name.size() >= 2 && d.name.size() <= 60;
     }
 
     match /events/current {
@@ -20,23 +25,35 @@ service cloud.firestore {
     match /attendees/{personId} {
       allow read: if true;
 
-      // Check in: once per name (doc ID = name), only during event time, time set by server.
-      allow create: if request.resource.data.keys().hasOnly(['name', 'nameKey', 'checkIn', 'checkOut'])
-                    && request.resource.data.nameKey == personId
-                    && request.resource.data.name is string
-                    && request.resource.data.name.size() >= 2
-                    && request.resource.data.name.size() <= 60
-                    && request.resource.data.checkIn == request.time
-                    && request.resource.data.checkOut == null
-                    && request.time >= event().startAt
-                    && request.time <= event().endAt;
+      allow create: if request.resource.data.nameKey == personId && validName(request.resource.data) && (
+          // Guest check-in: server time, only during the event, once per name (ID = name).
+          (request.resource.data.keys().hasOnly(['name', 'nameKey', 'checkIn', 'checkOut'])
+            && request.resource.data.checkIn == request.time
+            && request.resource.data.checkOut == null
+            && request.time >= event().startAt
+            && request.time <= event().endAt)
+          ||
+          // Admin rename (record moved to a new name ID).
+          (request.resource.data.keys().hasOnly(['name', 'nameKey', 'checkIn', 'checkOut', 'edited'])
+            && request.resource.data.edited == true
+            && request.resource.data.checkIn is timestamp
+            && (request.resource.data.checkOut == null || request.resource.data.checkOut is timestamp))
+        );
 
-      // Check out: once, only the checkOut field, time set by server.
-      allow update: if resource.data.checkOut == null
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkOut'])
-                    && request.resource.data.checkOut == request.time;
+      allow update: if
+          // Guest check-out: once, only the checkOut field, server time.
+          (resource.data.checkOut == null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkOut'])
+            && request.resource.data.checkOut == request.time)
+          ||
+          // Admin edit of name spelling / times.
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'checkIn', 'checkOut', 'edited'])
+            && request.resource.data.edited == true
+            && validName(request.resource.data)
+            && request.resource.data.checkIn is timestamp
+            && (request.resource.data.checkOut == null || request.resource.data.checkOut is timestamp));
 
-      // Admin "Clear list".
+      // Admin delete / "Clear list".
       allow delete: if true;
     }
   }

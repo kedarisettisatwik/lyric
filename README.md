@@ -10,7 +10,7 @@ Guests scan a QR code, type their name, and check in / check out once. The admin
 ## One-time setup
 
 1. **Create the database.** Firebase console → project *lyricouting* → Build → **Firestore Database** → Create database → Production mode → location `asia-south1 (Mumbai)`.
-2. **Add the security rules.** Firestore → **Rules** tab → replace everything with the contents of [`firestore.rules`](firestore.rules) → **Publish**.
+2. **Add the security rules** (re-paste whenever `firestore.rules` changes). Firestore → **Rules** tab → replace everything with the contents of [`firestore.rules`](firestore.rules) → **Publish**.
 3. **Turn on GitHub Pages.** GitHub repo → Settings → **Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site is live about a minute later.
 4. **Set the first event.** Open the admin URL, fill in the details, and click **Save changes**.
 
@@ -22,6 +22,7 @@ Guests scan a QR code, type their name, and check in / check out once. The admin
   - one check-in per name, only between the event's start and end time
   - one check-out, and it can never be changed afterwards
 - Each phone remembers who checked in on it, so it shows that person's status when the page is reopened.
+- The admin can **edit** a person's name and check-in/check-out times, or **delete** a person (they can then check in again).
 - **Clear list** on the admin page deletes all check-ins for the next outing. Export the CSV first if you need it.
 
 ## Files
@@ -33,10 +34,10 @@ css/style.css     shared styles
 js/firebase.js    Firebase config + helpers
 js/guest.js       guest logic
 js/admin.js       admin logic
-js/doodles.js     background doodles
+js/scenes.js      rotating DJ / food / people animations
 firestore.rules   database security rules (paste into Firebase console)
 ```
 
 ## Note
 
-The admin page has no login, by choice. Anyone who knows the admin URL can edit the event or clear the list, so share it only with organisers.
+The admin page has no login, by choice. Anyone who knows the admin URL can edit the event, edit or delete people, or clear the list, so share it only with organisers. Guest check-in/check-out limits are still enforced by the rules.
