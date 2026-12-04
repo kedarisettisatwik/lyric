@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Outing · Admin</title>
+<meta name="robots" content="noindex">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="admin">
+  <div class="ad-head">
+    <div>
+      <h1>Team Outing · Admin</h1>
+      <p><span class="live-dot"></span>Live. Changes save to Firebase and guests see them instantly.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Event details</h2>
+      <div class="form">
+        <div><label>Badge text</label><input class="in-f" id="a-tag" placeholder="🎉 Team Outing"></div>
+        <div><label>Heading</label><input class="in-f" id="a-heading" placeholder="Let's eat at"></div>
+        <div class="full"><label>Restaurant name</label><input class="in-f" id="a-name"></div>
+        <div class="full"><label>Location / address</label><input class="in-f" id="a-loc"></div>
+        <div><label>Date</label><input class="in-f" type="date" id="a-date"></div>
+        <div></div>
+        <div><label>From</label><input class="in-f" type="time" id="a-from"></div>
+        <div><label>To</label><input class="in-f" type="time" id="a-to"></div>
+      </div>
+      <div class="row-actions">
+        <button class="pbtn" id="a-save">Save changes</button>
+        <span class="saved" id="a-saved">✓ Saved</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Check-in QR code</h2>
+      <div class="qrbox">
+        <div id="qr"></div>
+        <div>
+          <p>Print this or put it on a screen at the restaurant entrance. Scanning opens the guest page.</p>
+          <button class="gbtn" id="a-print">🖨 Print QR</button>
+          <p style="margin-top:10px;word-break:break-all"><a id="guest-link" target="_blank"></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat s1"><small>Total checked in</small><b id="s-total">0</b></div>
+    <div class="stat s2"><small>At the event now</small><b id="s-here">0</b></div>
+    <div class="stat s3"><small>Checked out</small><b id="s-left">0</b></div>
+    <div class="stat s4"><small>Avg. time spent</small><b id="s-avg">—</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="tbl-top">
+      <h2 style="margin:0">Attendees</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="search" id="a-search" placeholder="Search by name…">
+        <button class="gbtn" id="a-csv">⬇ Export CSV</button>
+        <button class="gbtn danger" id="a-reset">Clear list</button>
+      </div>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Check-in</th><th>Check-out</th><th>Time spent</th><th>Status</th></tr></thead>
+        <tbody id="a-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

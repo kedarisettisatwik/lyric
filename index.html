@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Outing · Check in</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="user">
+  <div class="doodles" id="doodles"></div>
+  <div class="wrap">
+    <span class="tag" id="u-tag">🎉 Team Outing</span>
+    <h1 class="title"><span id="u-heading">Let's eat at</span><br><span class="hl" id="u-name">—</span></h1>
+    <div class="meta">
+      <div>📍 <b id="u-loc">—</b></div>
+      <div>🕒 <b id="u-time">—</b></div>
+    </div>
+
+    <!-- party scene: DJ + dancers -->
+    <svg class="scene" viewBox="0 0 360 250" aria-hidden="true">
+      <!-- spotlights -->
+      <path class="beam b1" d="M180 40 L70 240 L130 240 Z" fill="#FFB547"/>
+      <path class="beam b2" d="M180 40 L230 240 L290 240 Z" fill="#8A5CF6"/>
+      <!-- disco ball -->
+      <line x1="180" y1="0" x2="180" y2="16" stroke="#2B2340" stroke-width="2"/>
+      <g class="disco">
+        <circle cx="180" cy="32" r="16" fill="#D9DDE8" stroke="#2B2340" stroke-width="2.5"/>
+        <path d="M164 32h32M166 24h28M166 40h28M180 16v32M172 18q-5 14 0 28M188 18q5 14 0 28" stroke="#9AA3B8" stroke-width="1.2" fill="none"/>
+        <circle cx="174" cy="26" r="3" fill="#fff"/>
+      </g>
+      <g class="spark s1"><path d="M146 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/></g>
+      <g class="spark s2"><path d="M214 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FF8FA3"/></g>
+      <g class="spark s3"><path d="M206 12l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#5BB8FF"/></g>
+
+      <!-- floating notes -->
+      <g class="note n1"><path d="M126 96v-18l12-3v16" stroke="#8A5CF6" stroke-width="3" fill="none"/><circle cx="123" cy="96" r="4" fill="#8A5CF6"/><circle cx="135" cy="92" r="4" fill="#8A5CF6"/></g>
+      <g class="note n2"><path d="M236 92v-16" stroke="#FF6B57" stroke-width="3"/><path d="M236 76q8 3 6 10" stroke="#FF6B57" stroke-width="3" fill="none"/><circle cx="233" cy="92" r="4" fill="#FF6B57"/></g>
+      <g class="note n3"><path d="M246 120v-16l10-3v14" stroke="#3CC6A0" stroke-width="3" fill="none"/><circle cx="243" cy="120" r="3.5" fill="#3CC6A0"/><circle cx="253" cy="115" r="3.5" fill="#3CC6A0"/></g>
+
+      <!-- floor shadows -->
+      <ellipse cx="60" cy="236" rx="30" ry="5" fill="#2B234018"/>
+      <ellipse cx="300" cy="236" rx="30" ry="5" fill="#2B234018"/>
+
+      <!-- LEFT DANCER: arms up -->
+      <g class="dancer d1">
+        <path d="M52 186 L46 232 M68 186 L76 232" stroke="#2B2340" stroke-width="6" stroke-linecap="round"/>
+        <g class="arm al"><path d="M47 150 L24 116" stroke="#A86B4A" stroke-width="6" stroke-linecap="round"/><circle cx="23" cy="114" r="5" fill="#A86B4A"/></g>
+        <g class="arm ar"><path d="M73 150 L96 116" stroke="#A86B4A" stroke-width="6" stroke-linecap="round"/><circle cx="97" cy="114" r="5" fill="#A86B4A"/></g>
+        <path d="M44 146 q16 -10 32 0 l6 44 h-44z" fill="#3CC6A0" stroke="#2B2340" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="45" cy="110" r="9" fill="#2B2340"/><circle cx="75" cy="110" r="9" fill="#2B2340"/>
+        <circle cx="60" cy="122" r="18" fill="#A86B4A" stroke="#2B2340" stroke-width="2.5"/>
+        <path d="M44 116 q16 -16 32 0 q-4 -16 -16 -16 q-12 0 -16 16z" fill="#2B2340"/>
+        <path d="M52 122 q3 -3 6 0 M62 122 q3 -3 6 0" stroke="#2B2340" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M54 129 q6 8 12 0z" fill="#fff" stroke="#2B2340" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="50" cy="128" rx="3.5" ry="2" fill="#FF8FA3"/><ellipse cx="70" cy="128" rx="3.5" ry="2" fill="#FF8FA3"/>
+      </g>
+
+      <!-- DJ -->
+      <g class="dj">
+        <g class="dj-arm-up"><path d="M156 134 L132 98" stroke="#F2C9A0" stroke-width="7" stroke-linecap="round"/><circle cx="131" cy="96" r="6" fill="#F2C9A0" stroke="#2B2340" stroke-width="2"/></g>
+        <path d="M150 182 v-36 q0 -18 30 -18 q30 0 30 18 v36z" fill="#8A5CF6" stroke="#2B2340" stroke-width="2.5"/>
+        <path d="M172 130 l8 10 8 -10" stroke="#fff" stroke-width="2.5" fill="none"/>
+        <path d="M206 140 L224 166" stroke="#F2C9A0" stroke-width="7" stroke-linecap="round"/>
+        <g class="dj-head">
+          <circle cx="180" cy="104" r="22" fill="#F2C9A0" stroke="#2B2340" stroke-width="2.5"/>
+          <path d="M158 102 q2 -26 22 -26 q22 0 22 24 q-10 -10 -22 -10 q-14 0 -22 12z" fill="#5A3A22"/>
+          <path d="M156 104 q0 -34 24 -34 q24 0 24 34" stroke="#2B2340" stroke-width="5" fill="none"/>
+          <rect x="150" y="96" width="10" height="18" rx="5" fill="#FF6B57" stroke="#2B2340" stroke-width="2"/>
+          <rect x="200" y="96" width="10" height="18" rx="5" fill="#FF6B57" stroke="#2B2340" stroke-width="2"/>
+          <rect x="166" y="100" width="12" height="8" rx="3" fill="#2B2340"/><rect x="182" y="100" width="12" height="8" rx="3" fill="#2B2340"/><path d="M178 103h4" stroke="#2B2340" stroke-width="2"/>
+          <path d="M172 115 q8 7 16 0" stroke="#2B2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- decks -->
+        <ellipse cx="148" cy="174" rx="22" ry="6" fill="#2B2340"/><ellipse cx="148" cy="173" rx="7" ry="2" fill="#FF6B57"/>
+        <ellipse cx="212" cy="174" rx="22" ry="6" fill="#2B2340"/><ellipse cx="212" cy="173" rx="7" ry="2" fill="#3CC6A0"/>
+        <rect x="112" y="178" width="136" height="54" rx="8" fill="#2B2340"/>
+        <text x="180" y="204" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" font-weight="600" fill="#fff" letter-spacing="2">LIVE DJ</text>
+        <circle class="led l1" cx="128" cy="220" r="4" fill="#FF6B57"/><circle class="led l2" cx="144" cy="220" r="4" fill="#FFB547"/>
+        <circle class="led l3" cx="160" cy="220" r="4" fill="#3CC6A0"/><circle class="led l1" cx="200" cy="220" r="4" fill="#5BB8FF"/>
+        <circle class="led l2" cx="216" cy="220" r="4" fill="#8A5CF6"/><circle class="led l3" cx="232" cy="220" r="4" fill="#FF8FA3"/>
+      </g>
+
+      <!-- RIGHT GUEST: cheers with drink + pizza -->
+      <g class="dancer d2">
+        <path d="M292 186 L286 232 M308 186 L314 232" stroke="#2B2340" stroke-width="6" stroke-linecap="round"/>
+        <g class="arm cheers"><path d="M287 150 L270 120" stroke="#F5D3B3" stroke-width="6" stroke-linecap="round"/>
+          <path d="M260 96 h18 l-4 22 h-10z" fill="#5BB8FF" fill-opacity=".8" stroke="#2B2340" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M274 96 l6 -10" stroke="#FF6B57" stroke-width="2.5"/><circle cx="262" cy="96" r="4" fill="#FFD84D" stroke="#2B2340" stroke-width="1.5"/></g>
+        <path d="M313 150 L330 140" stroke="#F5D3B3" stroke-width="6" stroke-linecap="round"/>
+        <g class="pizza"><path d="M326 142 L346 118 L352 140 Z" fill="#FFB547" stroke="#2B2340" stroke-width="2" stroke-linejoin="round"/><circle cx="342" cy="134" r="2.5" fill="#FF6B57"/><circle cx="347" cy="127" r="2" fill="#FF6B57"/></g>
+        <path d="M284 146 q16 -10 32 0 v40 h-32z" fill="#FFB547" stroke="#2B2340" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="300" cy="122" r="18" fill="#F5D3B3" stroke="#2B2340" stroke-width="2.5"/>
+        <path d="M282 120 q0 -20 18 -20 q18 0 18 18 q-6 -8 -14 -8 q-4 6 -22 10z" fill="#7A4A2A"/>
+        <circle cx="294" cy="122" r="2.5" fill="#2B2340"/><circle cx="306" cy="122" r="2.5" fill="#2B2340"/>
+        <path d="M293 130 q7 6 14 0" stroke="#2B2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="289" cy="128" rx="3.5" ry="2" fill="#FF8FA3"/><ellipse cx="311" cy="128" rx="3.5" ry="2" fill="#FF8FA3"/>
+      </g>
+    </svg>
+    <div class="chips"><span class="chip c1">🎧 Live DJ</span><span class="chip c2">🍕 Great food</span><span class="chip c3">🎉 Celebrate</span></div>
+
+    <!-- countdown (before start) -->
+    <div class="card" id="cd-card" style="display:none">
+      <h3>The fun starts in…</h3>
+      <div class="countdown">
+        <div class="cd"><b id="cd-d">0</b><small>days</small></div>
+        <div class="cd"><b id="cd-h">00</b><small>hrs</small></div>
+        <div class="cd"><b id="cd-m">00</b><small>min</small></div>
+        <div class="cd"><b id="cd-s">00</b><small>sec</small></div>
+      </div>
+      <p class="hint">Check-in opens when the event starts. Keep this page handy! 🎶</p>
+    </div>
+
+    <!-- check in / out -->
+    <div class="card" id="ci-card">
+      <h3 id="ci-title">Hey there! What's your name?</h3>
+      <input class="field" id="guest-name" placeholder="Type your name" autocomplete="name">
+      <div class="btns">
+        <button class="btn in" id="btn-in">✅ Check in</button>
+        <button class="btn out" id="btn-out">👋 Check out</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="stamp" id="stamp" style="display:none">
+        <span>In: <b id="st-in">—</b></span><span>Out: <b id="st-out">—</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="js/doodles.js"></script>
+<script type="module" src="js/guest.js"></script>
+</body>
+</html>

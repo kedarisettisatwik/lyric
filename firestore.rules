@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+// There is no admin login (by choice), so the event doc and "Clear list" are open to anyone
+// who knows the admin URL. Guest check-in/check-out limits are enforced here on the server.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function event() {
+      return get(/databases/$(database)/documents/events/current).data;
+    }
+
+    match /events/current {
+      allow read: if true;
+      allow write: if request.resource.data.name is string
+                   && request.resource.data.startAt is timestamp
+                   && request.resource.data.endAt is timestamp;
+    }
+
+    match /attendees/{personId} {
+      allow read: if true;
+
+      // Check in: once per name (doc ID = name), only during event time, time set by server.
+      allow create: if request.resource.data.keys().hasOnly(['name', 'nameKey', 'checkIn', 'checkOut'])
+                    && request.resource.data.nameKey == personId
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 2
+                    && request.resource.data.name.size() <= 60
+                    && request.resource.data.checkIn == request.time
+                    && request.resource.data.checkOut == null
+                    && request.time >= event().startAt
+                    && request.time <= event().endAt;
+
+      // Check out: once, only the checkOut field, time set by server.
+      allow update: if resource.data.checkOut == null
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkOut'])
+                    && request.resource.data.checkOut == request.time;
+
+      // Admin "Clear list".
+      allow delete: if true;
+    }
+  }
+}
